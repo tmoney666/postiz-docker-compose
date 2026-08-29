@@ -119,7 +119,7 @@ services:
       - postiz-network
       - temporal-network
     healthcheck:
-      test: ["CMD", "node", "-e", "const r=require('http').get('http://localhost:5000/',res=>process.exit(res.statusCode<500?0:1));r.on('error',()=>process.exit(1));r.setTimeout(4000,()=>{r.destroy();process.exit(1)})"]
+      test: ["CMD", "node", "-e", "const http=require('http');const check=path=>new Promise((ok,fail)=>{const r=http.get({host:'127.0.0.1',port:5000,path},res=>res.statusCode<500?ok():fail());r.on('error',fail);r.setTimeout(4000,()=>{r.destroy();fail()})});Promise.all([check('/'),check('/api/public/v1/integrations')]).then(()=>process.exit(0),()=>process.exit(1))"]
       interval: 30s
       timeout: 10s
       retries: 5
