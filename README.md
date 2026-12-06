@@ -24,6 +24,27 @@ Setup:
 git clone https://github.com/gitroomhq/postiz-docker-compose
 ```
 
+Before the first start, copy `postiz.env.example` to the ignored `postiz.env`
+and set `JWT_SECRET` to a unique, cryptographically random value. Keep this
+value unchanged and include `postiz.env` in private backups; it is covered by
+the workspace migration bundle's existing secret export.
+
+For setup on localhost, put these non-secret Compose overrides in a separate
+ignored `.env` file beside `docker-compose.yaml`:
+
+```dotenv
+POSTIZ_MAIN_URL=http://localhost:4007
+POSTIZ_FRONTEND_URL=http://localhost:4007
+POSTIZ_BACKEND_URL=http://localhost:4007/api
+```
+
+After creating the owner account, close additional registrations by adding
+`POSTIZ_DISABLE_REGISTRATION=true` to `.env` and recreating the Postiz service.
+For public operation, change the three URL overrides above to the approved
+HTTPS hostname (with `/api` on the backend URL).
+Facebook OAuth requires the final public HTTPS URLs and route before connecting
+the Page. Starting these local services does not complete that connection.
+
 Then run:
 ```
 docker compose up
@@ -31,4 +52,4 @@ docker compose up
 
 Wait for it to load:
 
-Open your website on https://localhost:4007
+Open your website on http://localhost:4007
